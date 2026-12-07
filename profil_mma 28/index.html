@@ -64,35 +64,50 @@
       transform: translateY(0);
     }
 
-    /* 1.3 Bingkai Video Rasio 3:4 Instagram (Menu Beranda) */
-    .ig-video-frame {
-      aspect-ratio: 3 / 4;
+    /* 1.3 Bingkai Video Rasio 16:9 Landscape (Menu Beranda) */
+    .landscape-video-frame {
+      aspect-ratio: 16 / 9;
       width: 100%;
-      max-width: 340px;
       border-radius: 1.5rem;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
-      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+      border: 2px solid rgba(255, 255, 255, 0.18);
       background-color: #020617;
     }
 
-    /* 1.4 Kartu Struktur & Interaksi Tombol IG */
+    /* 1.4 Kartu Struktur (Tampilan Awal Ringkas, Membesar saat Diklik) */
     .struktur-card {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(0.95);
     }
     .struktur-card:hover {
-      transform: translateY(-6px);
+      transform: scale(0.98);
+      box-shadow: 0 18px 30px -10px rgba(15, 23, 42, 0.25);
     }
-    .struktur-card .ig-action-overlay {
+    .struktur-card.is-active {
+      transform: scale(1.03);
+      z-index: 20;
+      box-shadow: 0 25px 50px -12px rgba(200, 16, 46, 0.35);
+      border-color: rgba(200, 16, 46, 0.65);
+    }
+
+    /* Konten Kesan Pesan & Tombol IG tersembunyi di awal, muncul mulus saat kartu diklik */
+    .struktur-card .detail-expand-box {
+      max-height: 0;
       opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.3s ease;
+      overflow: hidden;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 1px solid transparent;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .struktur-card:hover .ig-action-overlay,
-    .struktur-card.is-active .ig-action-overlay {
+    .struktur-card.is-active .detail-expand-box {
+      max-height: 260px;
       opacity: 1;
-      transform: translateY(0);
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top-color: rgba(255, 255, 255, 0.18);
     }
 
     /* 1.5 Navigasi Aktif */
@@ -105,10 +120,10 @@
 <body class="antialiased selection:bg-brand-red selection:text-white">
 
   <!-- =====================================================================
-       BAGIAN 2: KODE HTML (TERPISAH PER MENU: BERANDA, TENTANG, STRUKTUR, SOSIAL MEDIA, DOWNLOAD)
+       BAGIAN 2: KODE HTML
        ===================================================================== -->
 
-  <!-- 2.0 HEADER & NAVIGASI UTAMA (RESPONSIF MOBILE & DESKTOP) -->
+  <!-- 2.0 HEADER & NAVIGASI UTAMA -->
   <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between py-3.5">
@@ -131,7 +146,7 @@
           </div>
         </a>
 
-        <!-- Menu Navigasi Desktop (5 Menu Sesuai Ketentuan) -->
+        <!-- Menu Navigasi Desktop -->
         <nav class="hidden md:flex items-center gap-7" aria-label="Menu Utama">
           <a href="#beranda" class="nav-link text-sm font-semibold text-slate-700 hover:text-brand-red transition-colors">Beranda</a>
           <a href="#tentang" class="nav-link text-sm font-semibold text-slate-700 hover:text-brand-red transition-colors">Tentang</a>
@@ -145,7 +160,7 @@
           </a>
         </nav>
 
-        <!-- Tombol Menu Mobile (Device) -->
+        <!-- Tombol Menu Mobile -->
         <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
           <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -171,83 +186,109 @@
 
   <main>
     <!-- ===================================================================
-         MENU 1: BERANDA (HERO + VIDEO LANGSUNG PUTAR RASIO 3:4 INSTAGRAM)
+         MENU 1: BERANDA (HERO + VIDEO LANDSCAPE DENGAN TOMBOL PUTAR)
          =================================================================== -->
-    <section id="beranda" class="relative min-h-screen pt-24 pb-16 flex items-center bg-slate-950 text-white overflow-hidden">
+    <section id="beranda" class="relative min-h-screen pt-28 pb-16 flex items-center bg-slate-950 text-white overflow-hidden">
       <!-- Latar Belakang Gradasi & Tekstur -->
       <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(200,16,46,0.28),_transparent_55%)]"></div>
       <div class="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-900/90 to-slate-950"></div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
           
           <!-- Kolom Kiri: Identitas & Slogan -->
-          <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="lg:col-span-6 text-center lg:text-left">
             <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wider uppercase mb-6">
               <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
               <span>Profil Web Angkatan • MMA Wolulikur</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] mb-6">
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.14] mb-6">
               <span class="text-brand-red">Merangkul </span>Bersama, Meraih Tujuan <span class="text-brand-red">Sama-Sama.</span>
             </h1>
 
-            <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
-              Selamat datang di profil digital Angkatan <strong class="text-white">MMA Wolulikur</strong>. Tempat Mengukir Cerita, Merakit Makna. anda dapat terhubung di seluruh media sosial resmi, dan mengunduh arsip angkatan.
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+              Selamat datang di profil digital Angkatan <strong class="text-white">MMA Wolulikur</strong>. Tempat mengukir cerita, merakit makna, terhubung di media sosial resmi, dan mengunduh arsip angkatan.
             </p>
 
-            <!-- Tombol Navigasi Cepat Langsung ke Alamat Bagian -->
+            <!-- Tombol Navigasi Cepat & Tombol Putar Video -->
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-              <a href="#struktur" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-red hover:bg-brand-redDark text-white text-sm font-bold transition-all shadow-lg shadow-brand-red/30">
-                <span>Lihat Kepengurusan</span>
+              <button id="hero-cta-play-btn" type="button" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-brand-red hover:bg-brand-redDark text-white text-sm font-bold transition-all shadow-lg shadow-brand-red/30 cursor-pointer">
+                <svg id="cta-play-icon" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg id="cta-pause-icon" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24">
+                  <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+                <span id="cta-play-label">Putar Video Profil</span>
+              </button>
+
+              <a href="#struktur" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-all">
+                <span>Kepengurusan</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </a>
-              <a href="#download" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                <span>Pusat Download</span>
-              </a>
             </div>
           </div>
 
-          <!-- Kolom Kanan: Video Langsung Putar Rasio 3:4 Instagram -->
-          <div class="lg:col-span-5 flex flex-col items-center">
-            <div class="ig-video-frame group">
-              <!-- Video Autoplay Loop Muted Playsinline Rasio 3:4 -->
+          <!-- Kolom Kanan: Video Format Landscape 16:9 dengan Tombol Putar -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <div class="landscape-video-frame group">
+              <!-- Video Landscape Rasio 16:9 -->
               <video 
-                id="hero-ig-video"
-                class="w-full h-full object-cover"
-                autoplay 
+                id="hero-landscape-video"
+                class="w-full h-full object-cover cursor-pointer"
                 loop 
-                muted 
                 playsinline
-                poster=""
+                preload="metadata"
+                poster="tentang.JPG"
               >
-                <!-- Ganti sumber src di bawah dengan file video .mp4 rasio 3:4 Anda di GitHub -->
+                <!-- Ganti sumber src di bawah dengan file video .mp4 landscape Anda di GitHub -->
                 <source src="video_preview.mp4" type="video/mp4" />
-                <source src="" type="video/mp4" />
               </video>
 
-              <!-- Overlay Info IG Reels 3:4 -->
-              <div class="absolute inset-x-0 top-0 p-4 bg-gradient-to-b from-black/70 to-transparent flex items-center justify-between">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md text-[11px] font-bold text-white border border-white/15">
-                  <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-                  Video
-                </span>
-                <button id="toggle-sound-btn" type="button" aria-label="Suara Video" class="p-2 rounded-full bg-black/50 hover:bg-brand-red text-white backdrop-blur-md border border-white/15 transition-colors cursor-pointer">
-                  <!-- Ikon Mute -->
-                  <svg id="icon-muted" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-                  </svg>
-                  <!-- Ikon Unmute -->
-                  <svg id="icon-unmuted" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              <!-- Tombol Putar Besar di Tengah Bingkai Video (Muncul saat video dijeda/awal) -->
+              <div id="center-play-overlay" class="absolute inset-0 bg-slate-950/45 backdrop-blur-[2px] flex flex-col items-center justify-center transition-opacity duration-300 cursor-pointer">
+                <button type="button" aria-label="Putar Video" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-red hover:bg-brand-redDark text-white flex items-center justify-center shadow-2xl shadow-brand-red/50 transform hover:scale-110 transition-all cursor-pointer">
+                  <svg class="w-8 h-8 sm:w-9 sm:h-9 fill-current ml-1" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
                   </svg>
                 </button>
+                <span class="mt-3 px-3.5 py-1 rounded-full bg-black/60 border border-white/15 text-xs font-bold tracking-wide text-white">
+                  Klik untuk Memutar Video
+                </span>
+              </div>
+
+              <!-- Bar Atas: Badge Video & Tombol Suara / Putar-Jeda -->
+              <div class="absolute inset-x-0 top-0 p-4 bg-gradient-to-b from-black/75 to-transparent flex items-center justify-between pointer-events-none">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-[11px] font-bold text-white border border-white/15">
+                  <span id="video-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                  <span id="video-status-text">Video Profil • 16:9</span>
+                </span>
+
+                <div class="flex items-center gap-2 pointer-events-auto">
+                  <!-- Tombol Putar / Jeda Kecil -->
+                  <button id="toggle-play-btn" type="button" aria-label="Putar atau Jeda Video" class="p-2 rounded-full bg-black/55 hover:bg-brand-red text-white backdrop-blur-md border border-white/15 transition-colors cursor-pointer">
+                    <svg id="bar-play-icon" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg id="bar-pause-icon" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24">
+                      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                  </button>
+
+                  <!-- Tombol Mute / Unmute Suara -->
+                  <button id="toggle-sound-btn" type="button" aria-label="Suara Video" class="p-2 rounded-full bg-black/55 hover:bg-brand-red text-white backdrop-blur-md border border-white/15 transition-colors cursor-pointer">
+                    <svg id="icon-unmuted" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    <svg id="icon-muted" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -289,11 +330,11 @@
             </div>
 
             <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-              <strong>MMA Wolulikur</strong> Kita dilahirkan dalam rahim yang berbeda namun disatukan dengan satu nama WOLULIKUR.
+              <strong>MMA Wolulikur</strong> — Kita dilahirkan dalam rahim yang berbeda namun disatukan dengan satu nama WOLULIKUR.
             </p>
 
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Dengan Mantra <em>"Merangkul bersama, Meraih tujuan sama-sama"</em>, menunjukkan bahwa keberhasilan tidak pernah diraih sendirian, melainkan melalui langkah yang selaras, saling menopang, dan bergerak bersama.
+              Dengan mantra <em>"Merangkul bersama, Meraih tujuan sama-sama"</em>, menunjukkan bahwa keberhasilan tidak pernah diraih sendirian, melainkan melalui langkah yang selaras, saling menopang, dan bergerak bersama.
             </p>
 
             <!-- 3 Nilai Inti -->
@@ -318,29 +359,29 @@
     </section>
 
     <!-- ===================================================================
-         MENU 3: STRUKTUR (6 PENGURUS INTI + TOMBOL IG SAAT KARTU DITEKAN)
+         MENU 3: STRUKTUR (5 GRID PENGURUS — KECIL DI AWAL, MEMBESAR SAAT DIKLIK)
          =================================================================== -->
     <section id="struktur" class="py-20 sm:py-28 bg-brand-surface border-y border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="max-w-3xl mb-14 reveal-up">
+        <div class="max-w-3xl mb-12 reveal-up">
           <span class="text-xs font-extrabold tracking-widest uppercase text-brand-red block mb-2">Struktur Kepengurusan</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
-            Struktur Kepegurusan MMA Angkatan Wolulikur
+            Struktur Kepengurusan MMA Angkatan Wolulikur
           </h2>
           <p class="text-slate-600 text-base leading-relaxed">
-            Kepengurusan menjadi smbol bahwa kita berjalan dengan selaras satu tujuan.<strong> Tekan kartu pengurus</strong> untuk terhubung langsung ke profil masing-masing pengurus.
+            Kepengurusan menjadi simbol bahwa kita berjalan selaras dalam satu tujuan. <strong>Klik kartu pengurus</strong> untuk memperbesar kartu serta melihat kesan, pesan, dan tautan Instagram masing-masing pengurus.
           </p>
         </div>
 
-        <!-- Grid 6 Orang Pengurus (Dirender oleh Modul JS Struktur) -->
-        <div id="struktur-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        <!-- Grid 5 Orang Pengurus (Dirender oleh Modul JS Struktur) -->
+        <div id="struktur-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 items-start"></div>
 
       </div>
     </section>
 
     <!-- ===================================================================
-         MENU 4: SOSIAL MEDIA (SALURAN WA, IG, TIKTOK, FB, GMAIL — SEBELUM DOWNLOAD)
+         MENU 4: SOSIAL MEDIA
          =================================================================== -->
     <section id="sosialmedia" class="py-20 sm:py-24 bg-slate-950 text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -355,13 +396,13 @@
           </p>
         </div>
 
-        <!-- 5 Tombol Sosial Media: Saluran WA, IG, TikTok, FB, dan Gmail -->
+        <!-- 5 Tombol Sosial Media -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           
           <!-- 1. Saluran WhatsApp -->
           <a href="https://whatsapp.com/channel/0029VbAMaqeC1Fu9d0WJ9n1v" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center text-center p-6 rounded-2xl bg-white/5 hover:bg-emerald-600 border border-white/10 hover:border-emerald-400 transition-all duration-300">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 group-hover:bg-white/20 text-emerald-400 group-hover:text-white flex items-center justify-center mb-4 transition-colors">
-              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.176-1.357a9.927 9.927 0 004.855 1.266h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0019.08 4.92 9.903 9.903 0 0012.031 2zm5.822 14.127c-.246.693-1.434 1.326-1.992 1.41-.51.076-1.154.108-1.863-.117-.43-.136-.982-.318-1.691-.624-2.976-1.285-4.92-4.281-5.069-4.48-.149-.198-1.211-1.611-1.211-3.073 0-1.462.766-2.181 1.038-2.479.272-.297.594-.372.792-.372.198 0 .396.002.569.01.183.009.428-.069.669.51.247.595.841 2.056.915 2.205.074.149.124.322.025.52-.099.198-.149.322-.297.495-.149.174-.313.388-.446.52-.149.149-.304.31-.131.607.173.297.769 1.269 1.652 2.056 1.135 1.012 2.092 1.326 2.389 1.474.297.149.47.124.644-.074.173-.198.742-.867.94-1.164.198-.297.396-.248.668-.149.272.099 1.732.817 2.029.966.297.149.495.223.569.347.074.124.074.718-.172 1.411z"/></svg>
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.176-1.357a9.927 9.927 0 004.855 1.266h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0019.08 4.92 9.903 9.903 0 0012.031 2zm5.822 14.127c-.246.693-1.434 1.326-1.992 1.41-.51.076-1.154.108-1.863-.117-.43-.136-.982-.318-1.691-.624-2.976-1.285-4.92-4.281-5.069-4.48-.149-.198-1.211-1.611-1.211-3.073 0-1.462.766-2.181 1.038-2.479.272-.297.594-.372.792-.372.198 0 .396.002.569.01.183.009.428-.069.669.51.247.595.841 2.056.915 2.205.074.149.124.322.025.52-.099.198-.149.322-.297.495-.149.174-.313.388-.446.52-.149.149-.304.31-.131.607.173.297.769 1.269 1.652 2.056 1.135 1.012 2.092 1.326 2.389 1.474.297.149.47.124.644-.074.173-.198.742-.867.94-1.164.198-.297.396-.248.668-.149.272.099 1.732.817 2029.966.297.149.495.223.569.347.074.124.074.718-.172 1.411z"/></svg>
             </div>
             <h3 class="text-base font-bold text-white">Saluran WA</h3>
             <p class="text-xs text-slate-400 group-hover:text-emerald-100 mt-1">Info & Pengumuman</p>
@@ -403,13 +444,12 @@
             <p class="text-xs text-slate-400 group-hover:text-rose-100 mt-1">mmawolulikur@gmail.com</p>
           </a>
 
-
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         MENU 5: DOWNLOAD (BERADA PALING BAWAH SETELAH SOSIAL MEDIA, PILIHAN FILE)
+         MENU 5: DOWNLOAD
          =================================================================== -->
     <section id="download" class="py-20 sm:py-24 bg-white border-t border-slate-200">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -424,41 +464,41 @@
                 Pusat Download MMA Wolulikur
               </h2>
               <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Unduh logo angkatan, Video Kenangan, yearbook, dan aplikasi informasi anggota Klik tombol download file yang kamu inginkan.
+                Unduh logo angkatan, Video Kenangan, yearbook, dan aplikasi informasi anggota. Klik tombol download file yang kamu inginkan.
               </p>
             </div>
           </div>
 
-          <!-- Daftar Kartu File Cepat (Dapat Diklik Langsung di Desktop maupun Mobile) -->
+          <!-- Daftar Kartu File Cepat -->
           <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-10 pt-8 border-t border-white/10">
-            <a href="https://www.mediafire.com/file/chq6yov1ln3uzs9/Logo_Angkatan.zip/file" download class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+            <a href="https://www.mediafire.com/file/chq6yov1ln3uzs9/Logo_Angkatan.zip/file" target="_blank" rel="noopener noreferrer" download class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
               <div class="pr-2">
                 <p class="text-xs font-bold text-white">Logo Angkatan</p>
-                <p class="text-[11px] text-slate-400">Format Png/jpg.</p>
+                <p class="text-[11px] text-slate-400">Format PNG/JPG</p>
               </div>
               <span class="text-xs font-bold text-rose-400 shrink-0">Download ↓</span>
             </a>
 
-            <a href="https://www.mediafire.com/file/msfs689yx6v6ypu/Video_Kenangan_Instagram.mp4/file" download class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+            <a href="https://www.mediafire.com/file/msfs689yx6v6ypu/Video_Kenangan_Instagram.mp4/file" target="_blank" rel="noopener noreferrer" download class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
               <div class="pr-2">
                 <p class="text-xs font-bold text-white">Video Kenangan</p>
-                <p class="text-[11px] text-slate-400">Kenangan MMA 28.</p>
+                <p class="text-[11px] text-slate-400">Kenangan MMA 28</p>
               </div>
               <span class="text-xs font-bold text-rose-400 shrink-0">Download ↓</span>
             </a>
 
-            <a href="https://www.mediafire.com/file/8gh6sy10l4o0jwq/Foto_Album.zip/file" download class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+            <a href="https://www.mediafire.com/file/8gh6sy10l4o0jwq/Foto_Album.zip/file" target="_blank" rel="noopener noreferrer" download class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
               <div class="pr-2">
                 <p class="text-xs font-bold text-white">Yearbook</p>
-                <p class="text-[11px] text-slate-400">Album Kenangan Angkatan Pdf.</p>
+                <p class="text-[11px] text-slate-400">Album Kenangan PDF</p>
               </div>
               <span class="text-xs font-bold text-rose-400 shrink-0">Download ↓</span>
             </a>
 
-            <a href="https://www.mediafire.com/file/g0mar790ng6llb3/IMAMA.apk/file" download class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+            <a href="https://www.mediafire.com/file/g0mar790ng6llb3/IMAMA.apk/file" target="_blank" rel="noopener noreferrer" download class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
               <div class="pr-2">
-                <p class="text-xs font-bold text-white">Aplkasi IMAMA 28</p>
-                <p class="text-[11px] text-slate-400">Aplikasi Informasi dan Pendataan.</p>
+                <p class="text-xs font-bold text-white">Aplikasi IMAMA 28</p>
+                <p class="text-[11px] text-slate-400">Informasi & Pendataan</p>
               </div>
               <span class="text-xs font-bold text-rose-400 shrink-0">Download ↓</span>
             </a>
@@ -476,7 +516,7 @@
         MMA <span class="text-brand-red">WOLU</span>LIKUR — <span class="text-slate-400 font-normal">Merangkul Bersama, Meraih Tujuan Sama-Sama.</span>
       </p>
       <div class="flex flex-wrap items-left">
-        <a class="text-white">mmawolulikur@gmail.com</a>
+        <a href="mailto:mmawolulikur@gmail.com" class="text-white hover:text-rose-400 transition-colors">mmawolulikur@gmail.com</a>
       </div>
     </div>
   </footer>
@@ -486,7 +526,7 @@
        ===================================================================== -->
   <script>
     /* ---------------------------------------------------------------------
-       3.1 MODUL NAVIGASI MOBILE & SCROLL SPY
+       3.1 MODUL NAVIGASI MOBILE & SCROLL REVEAL
        --------------------------------------------------------------------- */
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -507,7 +547,6 @@
       });
     });
 
-    // Animasi Reveal saat elemen masuk layar
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -519,12 +558,71 @@
     document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
 
     /* ---------------------------------------------------------------------
-       3.2 MODUL VIDEO BERANDA 3:4 (KONTROL SUARA & AUTOPLAY)
+       3.2 MODUL VIDEO BERANDA LANDSCAPE (TOMBOL PUTAR / JEDA & SUARA)
        --------------------------------------------------------------------- */
-    const heroVideo = document.getElementById('hero-ig-video');
+    const heroVideo = document.getElementById('hero-landscape-video');
+    const centerPlayOverlay = document.getElementById('center-play-overlay');
+    const togglePlayBtn = document.getElementById('toggle-play-btn');
+    const heroCtaPlayBtn = document.getElementById('hero-cta-play-btn');
     const toggleSoundBtn = document.getElementById('toggle-sound-btn');
+
+    const barPlayIcon = document.getElementById('bar-play-icon');
+    const barPauseIcon = document.getElementById('bar-pause-icon');
+    const ctaPlayIcon = document.getElementById('cta-play-icon');
+    const ctaPauseIcon = document.getElementById('cta-pause-icon');
+    const ctaPlayLabel = document.getElementById('cta-play-label');
+    const videoStatusDot = document.getElementById('video-status-dot');
+    const videoStatusText = document.getElementById('video-status-text');
+
     const iconMuted = document.getElementById('icon-muted');
     const iconUnmuted = document.getElementById('icon-unmuted');
+
+    function updatePlayUI(isPlaying) {
+      if (isPlaying) {
+        centerPlayOverlay.classList.add('opacity-0', 'pointer-events-none');
+        barPlayIcon.classList.add('hidden');
+        barPauseIcon.classList.remove('hidden');
+        ctaPlayIcon.classList.add('hidden');
+        ctaPauseIcon.classList.remove('hidden');
+        ctaPlayLabel.textContent = 'Jeda Video';
+        videoStatusDot.classList.remove('bg-slate-400');
+        videoStatusDot.classList.add('bg-rose-500', 'animate-pulse');
+        videoStatusText.textContent = 'Sedang Diputar';
+      } else {
+        centerPlayOverlay.classList.remove('opacity-0', 'pointer-events-none');
+        barPlayIcon.classList.remove('hidden');
+        barPauseIcon.classList.add('hidden');
+        ctaPlayIcon.classList.remove('hidden');
+        ctaPauseIcon.classList.add('hidden');
+        ctaPlayLabel.textContent = 'Putar Video Profil';
+        videoStatusDot.classList.remove('bg-rose-500', 'animate-pulse');
+        videoStatusDot.classList.add('bg-slate-400');
+        videoStatusText.textContent = 'Video Profil • 16:9';
+      }
+    }
+
+    function toggleVideoPlayback() {
+      if (!heroVideo) return;
+      if (heroVideo.paused) {
+        heroVideo.play().then(() => {
+          updatePlayUI(true);
+        }).catch(() => {
+          // Fallback jika browser mewajibkan muted saat pertama kali diputar
+          heroVideo.muted = true;
+          iconMuted.classList.remove('hidden');
+          iconUnmuted.classList.add('hidden');
+          heroVideo.play().then(() => updatePlayUI(true));
+        });
+      } else {
+        heroVideo.pause();
+        updatePlayUI(false);
+      }
+    }
+
+    if (centerPlayOverlay) centerPlayOverlay.addEventListener('click', toggleVideoPlayback);
+    if (heroVideo) heroVideo.addEventListener('click', toggleVideoPlayback);
+    if (togglePlayBtn) togglePlayBtn.addEventListener('click', toggleVideoPlayback);
+    if (heroCtaPlayBtn) heroCtaPlayBtn.addEventListener('click', toggleVideoPlayback);
 
     if (toggleSoundBtn && heroVideo) {
       toggleSoundBtn.addEventListener('click', () => {
@@ -535,56 +633,48 @@
     }
 
     /* ---------------------------------------------------------------------
-       3.3 MODUL STRUKTUR (6 PENGURUS INTI + TOMBOL IG SAAT KARTU DITEKAN)
+       3.3 MODUL STRUKTUR (5 PENGURUS — KECIL DI AWAL, MEMBESAR SAAT DIKLIK)
        --------------------------------------------------------------------- */
     const strukturData = [
       {
         nama: 'M. Afifuddin Firmansyah',
-        jabatan: 'Ketua Angkatan Putra',
-        igHandle: 'Jadilah orang yang bisa menghargai orang lain',
+        jabatan: 'Ketua Angkatan',
+        kesanPesan: '“Jadilah orang yang bisa menghargai orang lain. Kebersamaan kita di Wolulikur adalah kekuatan terbesar untuk melangkah maju.”',
         igUrl: 'https://instagram.com/__monyonk__',
         foto: 'ketua_pa.jpg',
         fallback: 'https://placehold.co/600x750/0f172a/ffffff?text=Ketua+Putra'
       },
       {
+        nama: 'Nesya Hardyanata',
+        jabatan: 'Wakil Ketua Angkatan',
+        kesanPesan: '“Becik ketitik, ojo ketoro. Bangga menjadi bagian dari keluarga besar MMA Wolulikur yang selalu saling merangkul dalam setiap proses.”',
+        igUrl: 'https://instagram.com/hardyanata_',
+        foto: 'ketua_pi.jpg',
+        fallback: 'https://placehold.co/600x750/b45309/ffffff?text=Ketua+Putri'
+      },
+      {
         nama: 'M. Fikri Syarifuddin Zuraini',
-        jabatan: 'Sekretaris Putra',
-        igHandle: 'Dunia adalah tempat para orang tertekan tapi bodohnya aku menggunakan wajah asliku',
+        jabatan: 'Sekretaris Umum',
+        kesanPesan: '“Dunia adalah tempat para orang tertekan, tapi bodohnya aku menggunakan wajah asliku. Tetap solid dan jaga silaturahmi sampai kapan pun.”',
         igUrl: 'https://instagram.com/fkrsyrfzrn',
         foto: 'sekretaris_pa.jpg',
-        fallback: 'https://placehold.co/600x750/9e0b22/ffffff?text=Ketua+Putri'
+        fallback: 'https://placehold.co/600x750/9e0b22/ffffff?text=Sekretaris+Putra'
       },
       {
         nama: 'Moch. Emil Sholeh',
-        jabatan: 'Bendahara Putra',
-        igHandle: 'Intine podo ngrasakno senenge, sorone digae biasa wae',
+        jabatan: 'Bendahara 1',
+        kesanPesan: '“Intine podo ngrasakno senenge, sorone digae biasa wae. Terima kasih atas semua tawa dan perjuangan bareng angkatan 28.”',
         igUrl: 'https://instagram.com/_emlslh__',
         foto: 'bendahara_pa.jpg',
-        fallback: 'https://placehold.co/600x750/1e293b/ffffff?text=Wakil+Ketua'
-      },
-      {
-        nama: 'Nesya Hardyanata',
-        jabatan: 'Ketua Angkatan Putri',
-        igHandle: 'Becik ketitik, Ojo ketoro',
-        igUrl: 'https://instagram.com/hardyanata_',
-        foto: 'ketua_pi.jpg',
-        fallback: 'https://placehold.co/600x750/b45309/ffffff?text=Sekretaris'
-      },
-      {
-        nama: '-404- Not Found',
-        jabatan: 'Sekretaris Putri',
-        igHandle: '-404- Not Found',
-        igUrl: 'https://instagram.com/',
-        foto: 'sekretaris_pi.jpg',
-        fallback: 'https://placehold.co/600x750/0f766e/ffffff?text=Sekretaris Putri'
+        fallback: 'https://placehold.co/600x750/1e293b/ffffff?text=Bendahara+Putra'
       },
       {
         nama: 'Dewi Mutmainah',
-        jabatan: 'Bendahara Putri',
-        igHandle: 'Berdamailah dengan keadaan tanpa membenci kenyataan',
+        jabatan: 'Bendahara 2',
+        kesanPesan: '“Berdamailah dengan keadaan tanpa membenci kenyataan. Semoga setiap langkah kita ke depan selalu dimudahkan dan penuh keberkahan.”',
         igUrl: 'https://instagram.com/dwmtmnh_',
         foto: 'bendahara_pi.jpg',
-        fallback: 'https://placehold.co/600x750/1d4ed8/ffffff?text=Media+%26+Humas'
+        fallback: 'https://placehold.co/600x750/1d4ed8/ffffff?text=Bendahara+Putri'
       }
     ];
 
@@ -595,10 +685,12 @@
       grid.innerHTML = strukturData.map((person, index) => `
         <div 
           onclick="toggleStrukturCard(this)" 
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStrukturCard(this);}"
           role="button"
           tabindex="0"
+          aria-expanded="false"
           aria-label="Kartu ${person.nama} - ${person.jabatan}"
-          class="struktur-card group relative rounded-3xl overflow-hidden bg-slate-900 aspect-[4/5] shadow-md cursor-pointer select-none border border-slate-200/60"
+          class="struktur-card group relative rounded-2xl overflow-hidden bg-slate-900 aspect-[3/4] shadow-md cursor-pointer select-none border-2 border-slate-200/70"
         >
           <img 
             src="${person.foto}" 
@@ -606,34 +698,42 @@
             onerror="this.src='${person.fallback}'"
             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/55 to-transparent"></div>
 
-          <!-- Nomor Urut Pengurus -->
-          <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-white text-xs font-bold">
-            0${index + 1}
-          </span>
+          <!-- Nomor Urut & Indikator Klik -->
+          <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-[11px] font-bold">
+              0${index + 1}
+            </span>
+            <span class="expand-badge px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md text-white text-[10px] font-semibold">
+              Klik Detail
+            </span>
+          </div>
 
-          <!-- Informasi Nama, Jabatan & Tombol IG yang muncul saat kartu ditekan -->
-          <div class="absolute inset-x-0 bottom-0 p-6 text-white">
-            <span class="inline-block px-3 py-1 rounded-full bg-brand-red text-white text-[11px] font-bold uppercase tracking-wider mb-2">
+          <!-- Informasi Ringkas & Detail Ekspansi (Kesan Pesan + Tombol IG) -->
+          <div class="absolute inset-x-0 bottom-0 p-4 text-white">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-red text-white text-[10px] font-bold uppercase tracking-wider mb-1.5">
               ${person.jabatan}
             </span>
-            <h3 class="text-xl font-extrabold leading-snug">
+            <h3 class="text-base sm:text-lg font-extrabold leading-snug">
               ${person.nama}
             </h3>
 
-            <!-- Tombol Instagram Langsung Menuju Profil IG Pengurus -->
-            <div class="ig-action-overlay mt-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
-              <span class="text-xs text-slate-300 font-medium">${person.igHandle}</span>
+            <!-- Bagian yang Muncul & Membesar Saat Kartu Diklik -->
+            <div class="detail-expand-box">
+              <p class="text-[11px] uppercase tracking-wider font-bold text-rose-300 mb-1">Kesan & Pesan:</p>
+              <p class="text-xs text-slate-200 leading-relaxed italic mb-3">
+                ${person.kesanPesan}
+              </p>
               <a 
                 href="${person.igUrl}" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 onclick="event.stopPropagation()"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs font-bold shadow-lg transition-all"
+                class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs font-bold shadow-lg transition-all"
               >
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                <span>Kunjungi IG</span>
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                <span>Kunjungi Instagram</span>
               </a>
             </div>
           </div>
@@ -641,42 +741,27 @@
       `).join('');
     }
 
-    // Mengaktifkan tombol IG pada kartu saat kartu ditekan (terutama di layar sentuh/mobile)
+    // Mengaktifkan efek perbesar kartu, kesan pesan & tombol IG saat diklik
     function toggleStrukturCard(cardEl) {
       const isAlreadyActive = cardEl.classList.contains('is-active');
-      document.querySelectorAll('.struktur-card').forEach(c => c.classList.remove('is-active'));
+
+      document.querySelectorAll('.struktur-card').forEach(c => {
+        c.classList.remove('is-active');
+        c.setAttribute('aria-expanded', 'false');
+        const badge = c.querySelector('.expand-badge');
+        if (badge) badge.textContent = 'Klik Detail';
+      });
+
       if (!isAlreadyActive) {
         cardEl.classList.add('is-active');
+        cardEl.setAttribute('aria-expanded', 'true');
+        const badge = cardEl.querySelector('.expand-badge');
+        if (badge) badge.textContent = 'Tutup';
       }
     }
 
     /* ---------------------------------------------------------------------
-       3.4 MODUL DOWNLOAD (DROPDOWN PILIHAN FILE DOWNLOAD)
-       --------------------------------------------------------------------- */
-    const downloadMenuBtn = document.getElementById('download-menu-btn');
-    const downloadOptionsPanel = document.getElementById('download-options-panel');
-    const downloadChevron = document.getElementById('download-chevron');
-    const downloadWrapper = document.getElementById('download-dropdown-wrapper');
-
-    if (downloadMenuBtn && downloadOptionsPanel) {
-      downloadMenuBtn.addEventListener('click', () => {
-        const isHidden = downloadOptionsPanel.classList.contains('hidden');
-        downloadOptionsPanel.classList.toggle('hidden', !isHidden);
-        downloadChevron.classList.toggle('rotate-180', isHidden);
-        downloadMenuBtn.setAttribute('aria-expanded', String(isHidden));
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!downloadWrapper.contains(e.target)) {
-          downloadOptionsPanel.classList.add('hidden');
-          downloadChevron.classList.remove('rotate-180');
-          downloadMenuBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }
-
-    /* ---------------------------------------------------------------------
-       3.5 INISIALISASI SAAT HALAMAN DIMUAT
+       3.4 INISIALISASI SAAT HALAMAN DIMUAT
        --------------------------------------------------------------------- */
     window.addEventListener('DOMContentLoaded', () => {
       renderStrukturCards();
